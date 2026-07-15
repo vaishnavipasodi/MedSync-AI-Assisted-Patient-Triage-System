@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSync AI | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="dashboard-body">
+    
+    <nav class="dash-nav">
+        <div class="nav-brand">
+            <i class="fas fa-notes-medical"></i> MedSync Dashboard
+        </div>
+        <button class="theme-toggle nav-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </button>
+    </nav>
+
+    <div class="dash-container fade-in">
+        <div class="cards">
+            <div class="card default-card">
+                <div class="card-icon"><i class="fas fa-users"></i></div>
+                <h2>Total Patients</h2>
+                <h1>{{ total_patients }}</h1>
+            </div>
+
+            <div class="card red-card">
+                <div class="card-icon"><i class="fas fa-ambulance"></i></div>
+                <h2>Emergency</h2>
+                <h1>{{ emergency_cases }}</h1>
+            </div>
+
+            <div class="card orange-card">
+                <div class="card-icon"><i class="fas fa-procedures"></i></div>
+                <h2>Medium Priority</h2>
+                <h1>{{ medium_cases }}</h1>
+            </div>
+
+            <div class="card green-card">
+                <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                <h2>Low Priority</h2>
+                <h1>{{ low_cases }}</h1>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Symptoms</th>
+                        <th>Urgency Score</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                        {% if patient[3] >= 90 %}
+                            <tr class="urgent-row">
+                        {% else %}
+                            <tr>
+                        {% endif %}
+                            <td>#{{ patient[0] }}</td>
+                            <td class="fw-bold">{{ patient[1] }}</td>
+                            <td>{{ patient[2] }}</td>
+                            <td>
+                                <span class="urgency-badge {% if patient[3] >= 90 %}critical{% elif patient[3] >= 50 %}moderate{% else %}stable{% endif %}">
+                                    {{ patient[3] }}
+                                </span>
+                            </td>
+                            <td>{{ patient[4] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+    </script>
+</body>
+</html>

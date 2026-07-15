@@ -1,0 +1,459 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#020617;
+    overflow-x:hidden;
+    color:white;
+    min-height:100vh;
+}
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#2563eb,transparent 30%),
+    radial-gradient(circle at bottom right,#7c3aed,transparent 30%),
+    radial-gradient(circle at center,#0f172a,transparent 50%);
+    z-index:-1;
+    animation:bgMove 10s infinite alternate ease-in-out;
+}
+
+@keyframes bgMove{
+    from{
+        transform:scale(1);
+    }
+
+    to{
+        transform:scale(1.08);
+    }
+}
+
+.main-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:30px;
+}
+
+.glass-card{
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(14px);
+    border-radius:28px;
+    padding:45px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.45);
+}
+
+.fade-in{
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+}
+/* ==========================================================================
+   CSS Variable Architecture (Light / Dark Mode Engine)
+   ========================================================================== */
+:root {
+    /* Light Theme (Clinical & Clean) */
+    --bg-main: #f0f4f8;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --input-bg: #ffffff;
+    --input-text: #0f172a;
+    
+    --brand-blue: #2563eb;
+    --brand-hover: #1d4ed8;
+    
+    --status-red: #ef4444;
+    --status-red-bg: #fef2f2;
+    --status-orange: #f59e0b;
+    --status-orange-bg: #fffbeb;
+    --status-green: #10b981;
+    --status-green-bg: #ecfdf5;
+
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    /* Dark Theme (Minimal & Tech-Focused) */
+    --bg-main: #020617;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --card-bg: rgba(30, 41, 59, 0.6);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(15, 23, 42, 0.8);
+    --input-text: #f8fafc;
+    
+    --brand-blue: #3b82f6;
+    --brand-hover: #60a5fa;
+
+    --status-red: #f87171;
+    --status-red-bg: rgba(239, 68, 68, 0.15);
+    --status-orange: #fbbf24;
+    --status-orange-bg: rgba(245, 158, 11, 0.15);
+    --status-green: #34d399;
+    --status-green-bg: rgba(16, 185, 129, 0.15);
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   Global Resets & Typography
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+}
+
+/* Background Animation (More subtle and clinical) */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), transparent 40%),
+        radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.1), transparent 40%);
+    z-index: -1;
+    animation: bgPulse 15s infinite alternate ease-in-out;
+}
+
+@keyframes bgPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* ==========================================================================
+   Index / Intake Portal Specifics
+   ========================================================================== */
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.glass-card {
+    width: 100%;
+    max-width: 600px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 50px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.4s ease;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.pulse-icon {
+    font-size: 2.5rem;
+    color: var(--brand-blue);
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.15); }
+    60% { transform: scale(1); }
+}
+
+/* Form Inputs */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group i {
+    position: absolute;
+    left: 20px;
+    color: var(--text-muted);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--input-text);
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary {
+    background: var(--brand-blue);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-primary:hover {
+    background: var(--brand-hover);
+}
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Dashboard Specifics
+   ========================================================================== */
+.dashboard-body {
+    padding: 0;
+}
+
+.dash-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    backdrop-filter: blur(10px);
+}
+
+.nav-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--brand-blue);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-toggle {
+    position: static;
+}
+
+.dash-container {
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 30px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.card h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+/* Card Theming based on Priority */
+.default-card { color: var(--text-main); }
+.default-card .card-icon { color: var(--brand-blue); }
+
+.red-card { background: var(--status-red-bg); border-color: var(--status-red); }
+.red-card h1, .red-card h2, .red-card .card-icon { color: var(--status-red); }
+
+.orange-card { background: var(--status-orange-bg); border-color: var(--status-orange); }
+.orange-card h1, .orange-card h2, .orange-card .card-icon { color: var(--status-orange); }
+
+.green-card { background: var(--status-green-bg); border-color: var(--status-green); }
+.green-card h1, .green-card h2, .green-card .card-icon { color: var(--status-green); }
+
+/* Tables */
+.table-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 18px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+td {
+    color: var(--text-main);
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.fw-bold {
+    font-weight: 600;
+}
+
+/* Badges for Urgency */
+.urgency-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.urgency-badge.critical { background: var(--status-red); color: white; }
+.urgency-badge.moderate { background: var(--status-orange); color: white; }
+.urgency-badge.stable { background: var(--status-green); color: white; }
+
+/* Highlight Emergency Row */
+.urgent-row {
+    background: var(--status-red-bg);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dash-container { padding: 20px; }
+    .cards { grid-template-columns: 1fr; }
+}

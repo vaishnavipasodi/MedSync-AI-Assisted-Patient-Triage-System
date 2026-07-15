@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSync AI | Triage</title>
+    <!-- FontAwesome for minimal medical icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="bg"></div>
+    
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+        <i class="fas fa-moon" id="theme-icon"></i>
+    </button>
+
+    <div class="main-container fade-in">
+        <div class="glass-card">
+            <div class="header">
+                <i class="fas fa-heartbeat pulse-icon"></i>
+                <h1>MedSync AI</h1>
+                <p>AI-Powered Multi-Agent Healthcare CRM</p>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" placeholder="Patient Name">
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-stethoscope"></i>
+                    <textarea id="symptoms" placeholder="Describe Patient Symptoms accurately..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="text" id="phone" placeholder="Contact Number">
+                </div>
+
+                <button onclick="submitData()" class="btn-primary">
+                    <i class="fas fa-microchip"></i> Analyze Patient
+                </button>
+            </div>
+            
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        // Simple client-side theme engine
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Placeholder for your actual submit function
+        function submitData() {
+            console.log("Processing patient data via MedSync backend...");
+        }
+    </script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
